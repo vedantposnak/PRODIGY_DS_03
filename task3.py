@@ -54,7 +54,7 @@ model.fit(X_train, y_train)
 
 # Predictions
 y_pred = model.predict(X_test)
-
+df["Prediction"] = model.predict(X)
 # Model Evaluation
 print("\nAccuracy:")
 print(accuracy_score(y_test, y_pred))
@@ -65,6 +65,7 @@ print(classification_report(y_test, y_pred))
 print("\nConfusion Matrix:")
 print(confusion_matrix(y_test, y_pred))
 
+# Convert csv file
 df.to_csv("bank_marketing_predictions.csv", index=False)
 print("CSV saved successfully!")
 
